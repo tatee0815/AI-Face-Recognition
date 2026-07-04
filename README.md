@@ -60,6 +60,18 @@ pip install -r requirements.txt
 ```
 *(**Lưu ý quan trọng:** Cấu hình chuẩn của dự án yêu cầu `numpy<2` (phiên bản 1.26.x) để tránh lỗi đụng độ bộ nhớ C++ với các file build sẵn của `dlib` trên Windows).*
 
+> [!WARNING]
+> **Khắc phục lỗi cài đặt `dlib` trên Windows (Python 3.12)**
+> Nếu chạy lệnh trên báo lỗi đỏ không thể build `dlib` (do máy thiếu Visual Studio C++ Build Tools và CMake), bạn có thể cài đặt bằng file biên dịch sẵn mà không cần cài đặt Visual Studio nặng nề:
+> 1. Tải file `.whl` của `dlib` dành cho Python 3.12: [dlib-19.24.99-cp312-cp312-win_amd64.whl](https://github.com/z-mahmud22/Dlib_Windows_Python3.x/raw/main/dlib-19.24.99-cp312-cp312-win_amd64.whl)
+> 2. Mở terminal, điều hướng đến thư mục chứa file vừa tải (hoặc copy file vào thư mục dự án).
+> 3. Cài đặt `dlib` thủ công bằng lệnh (nhớ kích hoạt môi trường ảo trước):
+>    ```bash
+>    pip install dlib-19.24.99-cp312-cp312-win_amd64.whl
+>    ```
+> 4. Sau khi cài xong `dlib`, chạy lại lệnh `pip install -r requirements.txt` để hoàn tất cài đặt các thư viện còn lại.
+
+
 ### 3. Nạp dữ liệu khuôn mặt
 - Chuẩn bị một bức ảnh rõ mặt của bạn.
 - Đổi tên bức ảnh thành tên bạn muốn hiển thị (ví dụ: `main.jpg`, `admin.png`).
